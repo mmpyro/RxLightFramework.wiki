@@ -1,7 +1,11 @@
 Welcome to the **RxLightFramework** wiki!
 
 
-ViewModel which extends **ReactiveObject** class
+Firstlly you need to create ViewModel which extends **ReactiveObject** class.
+Next step is converting our property to IObservable object
+using **ObservableFromProperty(this, t => t.Value)**
+
+For sending PropertyChanged event notyfication you can use **OnPropertyChanged** or **RaiseIfChanged** methods.
 
 	public class Vm : ReactiveObject
 	{
@@ -26,7 +30,6 @@ ViewModel which extends **ReactiveObject** class
 		}
 	}
 
-Creating IObservable object from ViewModel property using **ObservableFromProperty(this,t => t.Value)**
 
 You can use all well known LINQ expression with Rx and creating chain of filtering and mapping methods.
 
@@ -35,4 +38,12 @@ You can use all well known LINQ expression with Rx and creating chain of filteri
                 .Where(t => !string.IsNullOrWhiteSpace(t))
                 .Select(t => t.ToUpper())
 
+
+ObservableFromProperty method returns IObservable object soo you can subscribe on it as well.
+
+	ObservableFromProperty(this,t => t.Value)
+                .DistinctUntilChanged()
+                .Where(t => !string.IsNullOrWhiteSpace(t))
+                .Select(t => t.ToUpper())
+                .Subscribe(t => MessageBox.Show(t), ex => { logger.Error(ex) })
 
