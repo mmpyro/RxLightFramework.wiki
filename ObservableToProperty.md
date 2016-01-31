@@ -19,4 +19,14 @@ Firstly you need to create ViewModel which extends ReactiveObject class. Convert
         }
     }
 
-When Observable object perform new value PropertyChanged event notification is automaticallyinvoke.
+***
+
+    <TextBlock Text="{Binding Interval, Mode=OneWay}"/>
+
+When Observable object perform new value PropertyChanged event notification is automatically invokes.
+
+It isn't necessary to ObserveOnDispatcher when SubscribeOn method works on different thread than Dispatcher.
+
+    var obs = Observable.Merge(Observable.Interval(TimeSpan.FromSeconds(1)),
+                Observable.Interval(TimeSpan.FromMilliseconds(300)).Select(t => t + 100));
+    _interval = obs.SubscribeOn(NewThreadScheduler.Default).ToProperty(this, t => t.Interval);
