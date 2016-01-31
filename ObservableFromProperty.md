@@ -5,8 +5,6 @@ Firstlly you need to create ViewModel which extends **ReactiveObject** class.
 Next step is converting our property to IObservable object
 using **ObservableFromProperty(this, t => t.Value)**
 
-For sending PropertyChanged event notyfication you can use **OnPropertyChanged** or **RaiseIfChanged** methods.
-
 	public class Vm : ReactiveObject
 	{
 		private string _value;
@@ -30,6 +28,29 @@ For sending PropertyChanged event notyfication you can use **OnPropertyChanged**
 		}
 	}
 
+For sending PropertyChanged event notyfication when value was changed use **RaiseIfChanged** methods.
+
+    public string Value
+	{
+		get { return _value; }
+		set
+		{
+			RaiseIfChanged(ref _value, value);
+		}
+	}
+
+
+Of course you might use ordinary **OnPropertyChanged** event notyfication.
+
+	public string Value
+    {
+        get { return _value; }
+        set
+        {
+            _value = value;
+            OnPropertyChanged();
+        }
+    }
 
 You can use all well known LINQ expression with Rx and creating chain of filtering and mapping methods.
 
@@ -46,4 +67,3 @@ ObservableFromProperty method returns IObservable object soo you can subscribe o
                 .Where(t => !string.IsNullOrWhiteSpace(t))
                 .Select(t => t.ToUpper())
                 .Subscribe(t => MessageBox.Show(t), ex => { logger.Error(ex) })
-
