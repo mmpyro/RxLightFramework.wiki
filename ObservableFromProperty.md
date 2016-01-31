@@ -1,6 +1,3 @@
-Welcome to the **RxLightFramework** wiki!
-
-
 Firstlly you need to create ViewModel which extends **ReactiveObject** class.
 Next step is converting our property to IObservable object
 using **ObservableFromProperty(this, t => t.Value)**
