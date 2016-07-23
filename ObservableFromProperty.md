@@ -1,7 +1,7 @@
 Firstly you need to create ViewModel which extends **ReactiveObject** class.
 Next step is converting our property to IObservable object
 using **ObservableFromProperty(this, t => t.Value)**
-
+```cs
 	public class Vm : ReactiveObject
 	{
 		private string _value;
@@ -24,9 +24,9 @@ using **ObservableFromProperty(this, t => t.Value)**
 			}
 		}
 	}
-
+```
 For sending PropertyChanged event notification when value was changed use **RaiseIfChanged** methods.
-
+```cs
     public string Value
 	{
 		get { return _value; }
@@ -35,10 +35,10 @@ For sending PropertyChanged event notification when value was changed use **Rais
 			RaiseIfChanged(ref _value, value);
 		}
 	}
-
+```
 
 Of course you might use ordinary **OnPropertyChanged** event notification.
-
+```cs
 	public string Value
     {
         get { return _value; }
@@ -48,19 +48,20 @@ Of course you might use ordinary **OnPropertyChanged** event notification.
             OnPropertyChanged();
         }
     }
-
+```
 You can use all well known LINQ expression with Rx and creating chain of filtering and mapping methods.
-
+```cs
 	ObservableFromProperty(this,t => t.Value)
                 .DistinctUntilChanged()
                 .Where(t => !string.IsNullOrWhiteSpace(t))
                 .Select(t => t.ToUpper())
-
+```
 
 ObservableFromProperty method returns IObservable object so you can subscribe on it as well.
-
+```cs
 	ObservableFromProperty(this,t => t.Value)
                 .DistinctUntilChanged()
                 .Where(t => !string.IsNullOrWhiteSpace(t))
                 .Select(t => t.ToUpper())
                 .Subscribe(t => MessageBox.Show(t), ex => { logger.Error(ex) })
+```
